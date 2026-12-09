@@ -13,7 +13,6 @@ const save = () => {try {localStorage.setItem(key,JSON.stringify(state))} catch 
 const caption = 'Не указывай личные контактные данные';
 const button = (text,cls='') => `<button class="${cls}">${text}</button>`;
 const dot = id => `<span class="dot">${number(id)}</span>`;
-const pdf = './assets/MARIA_VI_DECEMBER_PLAN.pdf';
 const intro = `<div class="hero"><p class="kicker">BEAUTY RESEARCH</p><h1>Давай познакомимся поближе ♥️</h1><div class="intro">
 <p>Привет! Это анкетирование для бьюти-мастеров</p>
 <p>Мне хочется узнать, какие вопросы для тебя сейчас актуальны, над чем ты хочешь поработать и что тебе интересно видеть в моём блоге</p>
@@ -23,10 +22,10 @@ const intro = `<div class="hero"><p class="kicker">BEAUTY RESEARCH</p><h1>Дав
 <p>Буду благодарна за твои искренние ответы ♥️</p><div class="stack"><button id="start">Начать анкетирование →</button><small>36 вопросов · Ориентировочно 12–18 минут · Без регистрации</small></div></div>`;
 const offer = `<h1>Анкета заполнена</h1><p>В таблицу сохранятся выбранные варианты и числовые ответы. Свободный текст не отправляется.</p><form id="offer"><p class="error" role="alert"></p><div class="actions"><button type="button" class="secondary" id="back">← Назад</button>${button('Получить подарок →')}</div></form>`;
 const gift = `<h1>Благодарю за твою искренность ♥️</h1>
-<p>Мне важно создавать контент и образовательные продукты, которые действительно помогают бьюти-мастерам развиваться, влиять на свой доход и повышать качество своей жизни</p><p>Как и обещала, делюсь с тобой своим подарком</p>
+<p>Мне важно создавать контент и образовательные продукты, которые действительно помогают бьюти-мастерам развиваться, влиять на свой доход и повышать качество своей жизни</p><p>Подарок ждёт тебя в моём Telegram-канале.</p>
 <div class="gift"><p class="kicker">DECEMBER PLAN</p><h2>3 шага, чтобы заполнить декабрь</h2><p>Мои личные рекомендации и два готовых текста рассылок, которые ты можешь внедрить в работу уже сегодня</p>
 <div class="timeline">${['Постоянные клиенты','Новые клиенты','Контент и охваты'].map((x,i)=>`<div>${dot(i+1)}<span>${x}</span></div>`).join('')}</div></div>
-<div class="stack"><a class="button" id="pdf" href="${pdf}" download>Забрать подарок в PDF ↓</a><a class="button secondary" id="telegram" href="https://t.me/+QAZjvHyOL3RkYTcy" target="_blank" rel="noopener noreferrer">Присоединиться к моему Telegram →</a><small>Больше практических рекомендаций для бьюти-мастеров</small></div><p style="margin-top:28px">С заботой о твоём развитии, Мария Ви ♥️</p>`;
+<div class="stack"><a class="button" id="telegram" href="https://t.me/+QAZjvHyOL3RkYTcy" target="_blank" rel="noopener noreferrer">Перейти в Telegram за подарком →</a></div><p style="margin-top:28px">С заботой о твоём развитии, Мария Ви ♥️</p>`;
 function go(screen,id) {
   state.screen=screen;state.question=id;save();render(true);
 }

@@ -20,7 +20,7 @@ const intro = `<div class="hero"><p class="kicker">BEAUTY RESEARCH</p><h1>Дав
 <p>Чтобы ты получала от меня именно те знания, которые тебе необходимы, а я могла создавать контент и образовательные продукты, ориентируясь на реальные потребности бьюти-мастеров</p><p>Анкетирование можно пройти анонимно</p></div>
 <div class="gift"><p class="kicker">А в конце тебя ждёт подарок от меня 💸</p><h2>3 шага, чтобы заполнить декабрь</h2><p>Мои личные рекомендации и два готовых текста рассылок, которые ты можешь внедрить в работу уже сегодня</p></div>
 <p>Буду благодарна за твои искренние ответы ♥️</p><div class="stack"><button id="start">Начать анкетирование →</button><small>36 вопросов · Ориентировочно 12–18 минут · Без регистрации</small></div></div>`;
-const offer = `<h1>Анкета заполнена</h1><p>В таблицу сохранятся выбранные варианты и числовые ответы. Развёрнутые ответы отправь Марии лично, а затем переходи за подарком.</p><form id="offer"><p class="error" role="alert"></p><div class="actions"><button type="button" class="secondary" id="back">← Назад</button>${button('Получить подарок →')}</div></form>`;
+const offer = `<h1>Анкета заполнена</h1><p>В таблицу сохранятся выбранные варианты и числовые ответы. Развёрнутые ответы отправь Марии в WhatsApp, а затем переходи за подарком.</p><form id="offer"><p class="error" role="alert"></p><div class="actions"><button type="button" class="secondary" id="back">← Назад</button>${button('Получить подарок →')}</div></form>`;
 const gift = `<h1>Благодарю за твою искренность ♥️</h1>
 <p>Мне важно создавать контент и образовательные продукты, которые действительно помогают бьюти-мастерам развиваться, влиять на свой доход и повышать качество своей жизни</p><p>Подарок ждёт тебя в моём Telegram-канале.</p>
 <div class="gift"><p class="kicker">DECEMBER PLAN</p><h2>3 шага, чтобы заполнить декабрь</h2><p>Мои личные рекомендации и два готовых текста рассылок, которые ты можешь внедрить в работу уже сегодня</p>
@@ -88,10 +88,10 @@ function showWrittenAnswers() {
   });
   const box=document.createElement('section');
   box.className='gift';
-  box.innerHTML='<h2>Развёрнутые ответы</h2><p>Скопируй ответы и отправь их Марии в личные сообщения в том приложении, где получила ссылку. Затем вернись в эту вкладку.</p>';
+  box.innerHTML='<h2>Развёрнутые ответы</h2><p>Скопируй ответы, открой WhatsApp Марии и вставь текст в чат. После отправки вернись в эту вкладку.</p>';
   if(lines.length){
     const details=document.createElement('details');
-    details.innerHTML='<summary>Показать мои ответы</summary><label class="field">Мои ответы<textarea readonly></textarea></label><button type="button" class="secondary">Скопировать мои ответы</button><p class="small" role="status"></p>';
+    details.innerHTML='<summary>Показать мои ответы</summary><label class="field">Мои ответы<textarea readonly></textarea></label><div class="actions"><button type="button" class="secondary">Скопировать мои ответы</button><a class="button secondary" href="https://wa.me/79241770390" target="_blank" rel="noopener noreferrer">Открыть WhatsApp Марии →</a></div><p class="small" role="status"></p>';
     details.open=true;
     const field=details.querySelector('textarea');
     field.value=lines.join('\n\n');
@@ -122,7 +122,7 @@ function render(track=false) {
     const form=viewport.querySelector('form');
     form.before(viewport.lastElementChild);
     if(hasWrittenAnswers){
-      form.querySelector('.actions').insertAdjacentHTML('beforebegin','<label class="option"><input type="checkbox" required>Я отправила развёрнутые ответы Марии в личные сообщения</label>');
+      form.querySelector('.actions').insertAdjacentHTML('beforebegin','<label class="option"><input type="checkbox" required>Я отправила развёрнутые ответы Марии в WhatsApp</label>');
     }
     form.querySelector('#back').onclick=()=>go('question',route(questions,state.answers).at(-1).id);
     form.onsubmit=e=>{

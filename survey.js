@@ -80,6 +80,34 @@ function renderQuestion() {
   };
   form.querySelector('#back').onclick=()=>position?go('question',path[position-1].id):go('intro');
 }
+
+function showWrittenAnswers() {
+  const lines=questions.flatMap(q=>{
+    const value=q.type==='text'?state.answers?.[q.id]:state.other?.[q.id];
+    return typeof value==='string' && value.trim() ? [q.title+'\n'+value.trim()] : [];
+  });
+  const box=document.createElement('section');
+  box.className='gift';
+  box.innerHTML='<h2>Развёрнутые ответы</h2><p>Если хочешь, отправь их Марии лично в том приложении, где увидела анкету.</p>';
+  if(lines.length){
+    const details=document.createElement('details');
+    details.innerHTML='<summary>Показать мои ответы</summary><label class="field">Мои ответы<textarea readonly></textarea></label><button type="button" class="secondary">Скопировать мои ответы</button><p class="small" role="status"></p>';
+    const field=details.querySelector('textarea');
+    field.value=lines.join('\n\n');
+    details.querySelector('button').onclick=async()=>{
+      try{await navigator.clipboard.writeText(field.value);details.querySelector('[role=status]').textContent='Ответы скопированы.';}
+      catch{field.focus();field.select();details.querySelector('[role=status]').textContent='Скопируй выделенный текст через меню телефона.';}
+    };
+    box.append(details);
+  } else {
+    const p=document.createElement('p');
+    p.className='small';
+    p.textContent='В этом браузере нет сохранённого развёрнутого текста. Если ты заполняла анкету в другом браузере, открой ссылку там.';
+    box.append(p);
+  }
+  viewport.append(box);
+}
+
 function render(track=false) {
   if(state.screen==='intro'){
     viewport.innerHTML=intro;
@@ -88,6 +116,7 @@ function render(track=false) {
     renderQuestion();
   } else if(state.screen==='offer'){
     viewport.innerHTML=offer;
+    showWrittenAnswers();
     const form=viewport.querySelector('form');
     form.querySelector('#back').onclick=()=>go('question',route(questions,state.answers).at(-1).id);
     form.onsubmit=e=>{
@@ -106,11 +135,12 @@ function render(track=false) {
     };
   } else {
     viewport.innerHTML=gift;
+    showWrittenAnswers();
   }
   if(track){window.scrollTo(0,0);const h=viewport.querySelector('h1');h?.setAttribute('tabindex','-1');h?.focus({preventScroll:true})}
 }
 if(query.get('saved')===state.id && state.screen==='offer'){
-  state={id:state.id,screen:'gift'};save();
+  state.screen='gift';save();
   history.replaceState(null,'',location.pathname);
 }
 render();
